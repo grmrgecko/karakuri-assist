@@ -13,7 +13,12 @@ under **Settings → Devices & services → Add integration**.
 
 [![Open Karakuri Assist in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=grmrgecko&repository=karakuri-assist&category=integration)
 
-To install manually, copy `custom_components/karakuri_assist` into the
+For a manual install, download `karakuri-assist-<version>.zip` from
+[Karakuri releases](https://github.com/grmrgecko/karakuri/releases) and unpack it
+in your Home Assistant configuration directory. Restart Home Assistant after
+unpacking.
+
+From a source checkout, copy `custom_components/karakuri_assist` into the
 `custom_components/` directory of your Home Assistant configuration and restart
 Home Assistant.
 
@@ -118,3 +123,13 @@ turn with the final answer and stores the complete response envelope for the
 next request. Tool progress from a provider that runs its own tools, such as
 Hermes Agent, appears as external tool calls in the Home Assistant chat log. Home
 Assistant displays the activity but does not run the tools again.
+
+
+## Development
+
+Run `make test` to check the Assist response protocol. The Karakuri server
+repository pins this project at `homeassistant/` and ships that checkout in its
+release archives. When preparing a Karakuri release, set this integration's
+manifest version to the server version and update the server's submodule pin.
+Tag and publish the matching Marketplace release when the server release is
+available.
