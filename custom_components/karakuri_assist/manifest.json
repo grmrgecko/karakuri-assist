@@ -1,0 +1,20 @@
+{
+  "domain": "karakuri_assist",
+  "name": "Karakuri Assist",
+  "after_dependencies": [
+    "assist_pipeline",
+    "intent"
+  ],
+  "codeowners": [
+    "@grmrgecko"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "conversation"
+  ],
+  "documentation": "https://github.com/grmrgecko/karakuri-assist",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/grmrgecko/karakuri-assist/issues",
+  "version": "0.1.2"
+}
