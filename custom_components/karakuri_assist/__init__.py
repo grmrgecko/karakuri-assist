@@ -8,6 +8,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
+from homeassistant.loader import async_get_integration
 
 from .client import KarakuriAssistBroker, KarakuriAssistClient
 from .const import (
@@ -18,6 +19,7 @@ from .const import (
     DOMAIN,
     SERVICE_RESPOND,
 )
+from .sidebar import async_setup_sidebar
 
 PLATFORMS = (Platform.CONVERSATION,)
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
@@ -26,7 +28,9 @@ type KarakuriAssistConfigEntry = ConfigEntry[KarakuriAssistClient]
 
 
 async def async_setup(hass: HomeAssistant, config: dict[str, Any]) -> bool:
-    """Register the response service shared by all Karakuri agents."""
+    """Register the response service and the sidebar placement."""
+    integration = await async_get_integration(hass, DOMAIN)
+    await async_setup_sidebar(hass, str(integration.version))
     broker = KarakuriAssistBroker(hass)
     hass.data[DOMAIN] = broker
     hass.services.async_register(

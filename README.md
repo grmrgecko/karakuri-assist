@@ -124,6 +124,21 @@ next request. Tool progress from a provider that runs its own tools, such as
 Hermes Agent, appears as external tool calls in the Home Assistant chat log. Home
 Assistant displays the activity but does not run the tools again.
 
+## Karakuri Flows in the sidebar
+
+When a Karakuri Home Assistant connection pins its Flows page to the sidebar,
+this integration can show that entry directly below **Settings** and open
+Karakuri in its own tab instead of inside Home Assistant. The connection's
+**Show below Settings** and **Open in a new tab** options choose each, and both
+start on for a new pin. They apply only once a Karakuri Assist agent is set up,
+and after you reload Home Assistant in your browser.
+
+If **Custom Sidebar** is installed, this integration leaves the sidebar alone,
+so Custom Sidebar's configuration decides where the entry goes.
+
+The integration also adds the `karakuri:kuri` icon, a flat Kuri in the style of
+Home Assistant's own icons. Karakuri uses it for the Flows entry, and you can
+pick it anywhere Home Assistant takes an icon.
 
 ## Development
 

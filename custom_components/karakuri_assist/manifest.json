@@ -10,7 +10,10 @@
   ],
   "config_flow": true,
   "dependencies": [
-    "conversation"
+    "conversation",
+    "frontend",
+    "http",
+    "websocket_api"
   ],
   "documentation": "https://github.com/grmrgecko/karakuri-assist",
   "integration_type": "service",
